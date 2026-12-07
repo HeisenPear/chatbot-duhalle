@@ -2,12 +2,14 @@
 
 Outil maison de veille des prix concurrents, sur le principe de Prisync ou Netrivals : on associe **une fois** chaque produit Duhallé à sa page chez chaque concurrent, puis l'outil relit ces pages **chaque lundi** et produit un rapport Excel.
 
-Il tourne sur le PC Windows de la boutique (tâche planifiée). Rien n'est envoyé ailleurs.
+Il tourne sur un ordinateur de la boutique, Mac ou PC Windows (relevé automatique chaque lundi à 9 h). Rien n'est envoyé ailleurs.
 
 ## Installation (une fois)
 
-1. Copier le dossier `veille-prix` sur le PC (par exemple dans `Documents`).
-2. Double-cliquer sur `windows\installer.bat`. Il installe Python si besoin, les modules, puis la tâche planifiée « Veille prix Duhalle » (lundi 9 h, ou au démarrage suivant si le PC était éteint).
+- **Mac** : copier le dossier `veille-prix`, puis double-cliquer sur `mac/installer.command` (clic droit > Ouvrir la première fois). Il crée l'environnement Python et programme le relevé du lundi 9 h (lancé au réveil si le Mac dormait à ce moment-là).
+- **Windows** : copier le dossier, puis double-cliquer sur `windows\installer.bat`. Il installe Python si besoin, les modules, puis la tâche planifiée « Veille prix Duhalle » (lundi 9 h, ou au démarrage suivant si le PC était éteint).
+
+Les raccourcis ci-dessous existent dans `mac/` (`.command`) et dans `windows/` (`.bat`).
 
 ## Utilisation
 

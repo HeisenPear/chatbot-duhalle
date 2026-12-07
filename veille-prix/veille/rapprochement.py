@@ -18,7 +18,11 @@ UNITES = {
     "g": "g", "gr": "g", "gramme": "g", "grammes": "g", "kg": "kg",
     "mm": "mm", "cm": "cm", "m": "m", "places": "places", "place": "places",
     "bouteilles": "places", "pieces": "pcs", "piece": "pcs", "pcs": "pcs",
+    "w": "w", "watts": "w", "kw": "kw",
 }
+# mots qui signalent une pièce détachée ou un accessoire plutôt que le produit
+ACCESSOIRES = {"grille", "couteau", "lame", "joint", "recharge", "piece", "detachee", "accessoire",
+               "rechange", "embout", "filtre", "brosse", "support", "housse", "notice", "kit"}
 
 
 def normaliser(texte: str) -> str:
@@ -31,6 +35,10 @@ def mesures(texte: str) -> set[str]:
     """{'10l', '48places', '500g'} — les quantités avec leur unité."""
     t = normaliser(texte)
     out = set()
+    # numéro de modèle : « N°12 », « n° 12 », « no 12 », « nº8 »
+    brut = unicodedata.normalize("NFKD", str(texte)).lower().replace("º", "°")
+    for n in re.findall(r"\bn(?:°|o|r)?\.?\s*°?\s*(\d{1,3})\b", brut):
+        out.add("n" + n)
     for n, u in re.findall(r"(\d+(?:\.\d+)?)\s*([a-z]+)", t):
         if u in UNITES:
             n = n.rstrip("0").rstrip(".") if "." in n else n
@@ -47,6 +55,17 @@ def mots(texte: str) -> set[str]:
     return out
 
 
+def lot(texte: str) -> int | None:
+    """Nombre d'unités d'un lot : « 50 Capsules… », « … par 100 », « lot de 3 »."""
+    t = normaliser(texte)
+    m = (re.search(r"\b(?:lot|sachet|boite|paquet|carton) de (\d+)\b", t)
+         or re.search(r"\bpar (\d+)\b", t)
+         or re.search(r"\bx ?(\d+)$", t)
+         or re.match(r"^(\d+) (?!" + "|".join(sorted(UNITES, key=len, reverse=True)) + r"\b)", t))
+    n = int(m.group(1)) if m else None
+    return n if n and 1 < n <= 10000 else None
+
+
 def score(nom_duhalle: str, candidat: str) -> float:
     """0 à 1. Toute mesure du produit Duhallé absente du candidat donne 0."""
     md, mc = mesures(nom_duhalle), mesures(candidat)
@@ -57,6 +76,8 @@ def score(nom_duhalle: str, candidat: str) -> float:
         return 0.0
     commun = len(a & b)
     s = commun / len(a)  # part des mots Duhallé retrouvés
+    if (b & ACCESSOIRES) - a:
+        s *= 0.5  # pièce détachée ou kit proposé pour un produit complet
     if md and not mc:
         s *= 0.6  # le candidat ne précise pas la contenance : à vérifier
     return round(s, 3)

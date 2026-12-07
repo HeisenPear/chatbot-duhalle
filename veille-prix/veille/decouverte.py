@@ -15,26 +15,44 @@ from __future__ import annotations
 import gzip
 import os
 import re
+import sys
 import time
+from urllib.parse import urlsplit
 from defusedxml import ElementTree as ET
 from defusedxml.common import DefusedXmlException
 
 import requests
 
 from .collecte import USER_AGENT, domaine
-from .rapprochement import score
+from .rapprochement import lot, score
 
 MAX_SITEMAPS = 60
 MAX_URLS = 50000
 MOTS_NON_PRODUIT = re.compile(r"/(blog|actualite|news|cms|content|page|categorie|category|tag|marque|brand)s?/", re.I)
 
 
-def _get(session: requests.Session, url: str) -> bytes | None:
-    try:
-        r = session.get(url, timeout=30)
-    except requests.RequestException:
-        return None
-    if not r.ok:
+EXTENSIONS_MEDIA = re.compile(r"\.(jpe?g|png|gif|webp|svg|pdf|mp4|avif)(\?|$)", re.I)
+SEGMENT_LANGUE = re.compile(r"^[a-z]{2}(-[a-z]{2})?$", re.I)
+
+
+def _get(session: requests.Session, url: str, essais: int = 2) -> bytes | None:
+    for i in range(essais):
+        try:
+            r = session.get(url, timeout=60)
+        except requests.RequestException as e:
+            print(f"  ! {url} : {type(e).__name__}" + (" (nouvel essai)" if i + 1 < essais else ""),
+                  file=sys.stderr, flush=True)
+            time.sleep(5)
+            continue
+        if r.status_code in (403, 429) or b"Just a moment" in r.content[:3000]:
+            print(f"  ! {url} : HTTP {r.status_code}, site protégé contre les robots "
+                  f"(passer ce site en mode api dans sites.csv)", file=sys.stderr, flush=True)
+            return None
+        if not r.ok:
+            print(f"  ! {url} : HTTP {r.status_code}", file=sys.stderr, flush=True)
+            return None
+        break
+    else:
         return None
     data = r.content
     if url.endswith(".gz") or data[:2] == b"\x1f\x8b":
@@ -72,13 +90,26 @@ def urls_du_site(dom: str, pause: float = 2.0) -> list[str]:
         except (ET.ParseError, DefusedXmlException):
             continue
         balise = racine.tag.split("}")[-1]
-        locs = [e.text.strip() for e in racine.iter() if e.tag.endswith("loc") and e.text]
+        # seulement <url><loc> et <sitemap><loc>, pas <image:loc> ni <video:loc>
+        locs = [e.text.strip() for e in racine.iter()
+                if e.tag.split("}")[-1] == "loc" and not re.search(r"image|video|news", e.tag.split("}")[0])
+                and e.text]
         if balise == "sitemapindex":
             # les sitemaps produits d'abord
             a_lire.extend(sorted(locs, key=lambda u: 0 if re.search(r"product|produit", u, re.I) else 1))
         else:
-            urls.extend(u for u in locs if not MOTS_NON_PRODUIT.search(u))
-    return urls
+            urls.extend(u for u in locs if page_produit(u))
+    return list(dict.fromkeys(urls))
+
+
+def page_produit(url: str) -> bool:
+    if MOTS_NON_PRODUIT.search(url) or EXTENSIONS_MEDIA.search(url):
+        return False
+    segments = [x for x in urlsplit(url).path.split("/") if x]
+    # version d'une autre langue ou d'un autre pays (/en/, /fr-se/…) : on garde la française
+    if segments and SEGMENT_LANGUE.match(segments[0]) and segments[0].lower() not in ("fr", "fr-fr"):
+        return False
+    return True
 
 
 def texte_url(url: str) -> str:
@@ -86,6 +117,12 @@ def texte_url(url: str) -> str:
     chemin = re.sub(r"\.(html?|php|aspx?)$", "", chemin)
     chemin = re.sub(r"^\d+[-_]", "", chemin)  # identifiant PrestaShop « 123-nom »
     return chemin.replace("-", " ").replace("_", " ")
+
+
+def ratio(nom_duhalle: str, titre: str) -> float:
+    """Multiplicateur à appliquer au prix concurrent pour le ramener au lot Duhallé."""
+    a, b = lot(nom_duhalle) or 1, lot(titre) or 1
+    return round(a / b, 4)
 
 
 def candidats_sitemap(catalogue: list[dict], enseigne: str, urls: list[str],
@@ -98,7 +135,7 @@ def candidats_sitemap(catalogue: list[dict], enseigne: str, urls: list[str],
             if sc >= seuil:
                 out.append({"ref": p["ref"], "nom_duhalle": p["nom"], "enseigne": enseigne,
                             "url": u, "titre_concurrent": texte_url(u), "score": sc,
-                            "prix_vu": "", "source": "sitemap"})
+                            "ratio": ratio(p["nom"], texte_url(u)), "prix_vu": "", "source": "sitemap"})
     return out
 
 
@@ -119,5 +156,6 @@ def candidats_serpapi(produit: dict, requete: str, cle: str | None = None) -> li
         out.append({"ref": produit["ref"], "nom_duhalle": produit["nom"],
                     "enseigne": it.get("source", domaine(url)), "url": url,
                     "titre_concurrent": titre, "score": score(produit["nom"], titre),
+                    "ratio": ratio(produit["nom"], titre),
                     "prix_vu": it.get("extracted_price", ""), "source": "serpapi"})
     return out

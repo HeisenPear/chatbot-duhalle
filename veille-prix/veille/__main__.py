@@ -34,7 +34,7 @@ CORRESP = DONNEES / "correspondances.csv"
 HISTO = DONNEES / "historique.csv"
 CANDIDATS = DONNEES / "candidats_a_valider.xlsx"
 
-COL_CORRESP = ["ref", "enseigne", "url", "comparable", "actif", "note"]
+COL_CORRESP = ["ref", "enseigne", "url", "comparable", "ratio", "actif", "note"]
 COL_HISTO = ["date", "ref", "enseigne", "url", "statut", "prix", "port", "disponible", "titre",
              "gtin", "source", "detail", "alertes"]
 
@@ -79,7 +79,7 @@ def cmd_decouvrir(a):
         print(f"  {len(urls)} pages publiées")
         a_chercher = [p for p in produits if (p["ref"], s["enseigne"]) not in deja]
         tous += candidats_sitemap(a_chercher, s["enseigne"], urls, seuil=a.seuil)
-    _ecrire_candidats(tous)
+    _ecrire_candidats(tous, garder_autres=[s["enseigne"] for s in sites])
     print(f"{len(tous)} pages proposées dans {CANDIDATS}. Mettez « oui » ou « non » dans la colonne "
           f"« valider », puis lancez : python -m veille valider")
 
@@ -97,17 +97,32 @@ def cmd_rechercher(a):
     print(f"{len(tous)} pages proposées dans {CANDIDATS}.")
 
 
-def _ecrire_candidats(lignes: list[dict]) -> None:
+def _lire_candidats() -> list[dict]:
+    if not CANDIDATS.exists():
+        return []
+    rows = load_workbook(CANDIDATS, read_only=True).active.iter_rows(values_only=True)
+    ent = list(next(rows))
+    return [dict(zip(ent, r)) for r in rows]
+
+
+def _ecrire_candidats(lignes: list[dict], garder_autres: list[str] | None = None) -> None:
+    """Écrit le fichier à valider. Avec garder_autres, conserve les lignes (et les « oui »
+    déjà saisis) des enseignes qui ne sont pas dans cette liste."""
+    anciennes = []
+    if garder_autres is not None:
+        anciennes = [l for l in _lire_candidats() if l.get("enseigne") not in garder_autres]
     wb = Workbook()
     ws = wb.active
     ws.title = "À valider"
-    cols = ["valider", "comparable", "ref", "nom_duhalle", "enseigne", "titre_concurrent", "score", "url", "source"]
+    cols = ["valider", "comparable", "ratio", "ref", "nom_duhalle", "enseigne", "titre_concurrent", "score", "url", "source"]
     ws.append(cols)
     for c in ws[1]:
         c.font = Font(bold=True)
         c.fill = PatternFill("solid", fgColor="DDDDDD")
+    for l in anciennes:
+        ws.append([l.get(c, "") for c in cols])
     for l in sorted(lignes, key=lambda l: (l["ref"], -l["score"])):
-        ws.append(["", "équivalent"] + [l.get(c, "") for c in cols[2:]])
+        ws.append(["", "équivalent", l.get("ratio", 1)] + [l.get(c, "") for c in cols[3:]])
     dv = DataValidation(type="list", formula1='"oui,non"', allow_blank=True)
     dv2 = DataValidation(type="list", formula1='"identique,équivalent,produit Duhallé revendu,pas comparable"',
                          allow_blank=True)
@@ -115,7 +130,7 @@ def _ecrire_candidats(lignes: list[dict]) -> None:
     ws.add_data_validation(dv2)
     dv.add(f"A2:A{max(2, ws.max_row)}")
     dv2.add(f"B2:B{max(2, ws.max_row)}")
-    for col, w in zip("ABCDEFGHI", (9, 22, 12, 50, 20, 50, 7, 60, 9)):
+    for col, w in zip("ABCDEFGHIJ", (9, 22, 7, 12, 50, 20, 50, 7, 60, 9)):
         ws.column_dimensions[col].width = w
     ws.freeze_panes = "A2"
     ws.auto_filter.ref = ws.dimensions
@@ -139,7 +154,8 @@ def cmd_valider(a):
         if (str(d["ref"]), d["url"]) in cles:
             continue
         existantes.append({"ref": str(d["ref"]), "enseigne": d["enseigne"], "url": d["url"],
-                           "comparable": d.get("comparable") or "équivalent", "actif": "oui", "note": ""})
+                           "comparable": d.get("comparable") or "équivalent",
+                           "ratio": d.get("ratio") or 1, "actif": "oui", "note": ""})
         nouv += 1
     ecrire_csv(CORRESP, existantes, COL_CORRESP)
     print(f"{nouv} correspondances ajoutées ({len(existantes)} au total).")

@@ -52,6 +52,10 @@ def analyser(catalogue: list[dict], releves: list[dict], historique: list[dict],
     avant = releve_precedent(historique, date)
     par_ref = defaultdict(list)
     for r in releves:
+        # prix ramené au lot Duhallé (ex. 0,31 € l'unité x 50 pour un sachet de 50)
+        ratio = _f(r.get("ratio")) or 1.0
+        if r.get("enseigne") != "Duhallé" and ratio != 1.0 and _f(r.get("prix")) is not None:
+            r = {**r, "prix_affiche": r["prix"], "prix": round(_f(r["prix"]) * ratio, 2)}
         par_ref[r["ref"]].append(r)
 
     produits, offres, mouvements, alertes, a_verifier = [], [], [], [], []
@@ -72,7 +76,8 @@ def analyser(catalogue: list[dict], releves: list[dict], historique: list[dict],
             if l.get("statut") != "ok":
                 a_verifier.append({"ref": ref, "produit": p["nom"], "enseigne": l["enseigne"],
                                    "url": l["url"], "statut": l.get("statut"), "detail": l.get("detail", "")})
-            offres.append({"ref": ref, "enseigne": l["enseigne"], "offre": l.get("titre") or "",
+            offres.append({"ref": ref, "enseigne": l["enseigne"], "offre": (l.get("titre") or "") + (
+                               f" (prix affiché {l['prix_affiche']} €, ramené au lot Duhallé)" if l.get("prix_affiche") else ""),
                            "prix": l.get("prix") or "", "port": l.get("port") or "",
                            "comparable": l.get("comparable", ""), "retenu": "oui" if l in ok else "non"})
             prec = avant.get((ref, l["enseigne"], l["url"]))

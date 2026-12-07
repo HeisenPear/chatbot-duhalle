@@ -123,3 +123,29 @@ def test_decouverte_sitemap():
             "https://x.fr/blog/dame-jeanne-10-l-verre-transparent"]
     c = candidats_sitemap(cat, "X", [u for u in urls if "/blog/" not in u])
     assert [x["url"] for x in c] == [urls[1]]
+
+
+def test_modeles_accessoires_et_lots():
+    from veille.rapprochement import lot
+    from veille.decouverte import page_produit, ratio
+    nom = "Hachoir Électrique N°12 Reber 500 W"
+    assert score(nom, "hachoir a viande electrique reber n12 500 w") == 1
+    assert score(nom, "hachoir a viande electrique reber n32 1200 w") == 0
+    assert score(nom, "grille 16 mm pour hachoir reber n12") < 0.6
+    assert score("Hachoir Manuel Fonte N°10", "hachoir a viande manuel nº8 le parfait") == 0
+    assert lot("50 Capsules PVC Rétractables Rouge") == 50
+    assert lot("bouchons mecaniques tete plastique par 100") == 100
+    assert lot("Dame-jeanne 5 L") is None
+    assert ratio("50 Capsules PVC", "capsule retractable pvc rouge") == 50
+    assert ratio("50 Bouchons Mécaniques", "bouchons mecaniques par 100") == 0.5
+    assert not page_produit("https://tompress.com/638-large_default/bouchons.jpg")
+    assert not page_produit("https://leparfait.com/fr-se/products/hachoir")
+    assert page_produit("https://leparfait.com/fr/products/hachoir")
+    assert page_produit("https://tompress.com/produits/9966-vinaigrier-en-chene-3-litres.html")
+
+
+def test_rapport_ratio():
+    cat = [{"ref": "A", "nom": "50 Capsules", "categorie": "X", "prix_ttc": "12", "prix_promo_ttc": ""}]
+    rel = [{"ref": "A", "enseigne": "C1", "url": "u", "statut": "ok", "prix": 0.31, "ratio": "50"}]
+    produits, offres, *_ = rapport.analyser(cat, rel, [], "2026-12-07")
+    assert produits[0]["prix_min"] == 15.5 and "ramené au lot" in offres[0]["offre"]

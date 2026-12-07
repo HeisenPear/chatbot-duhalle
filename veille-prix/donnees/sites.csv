@@ -4,7 +4,7 @@ La Jocondienne,,direct,20,domaine à confirmer
 Polsinelli Enologia,,direct,14,domaine à confirmer
 Cdiscount,cdiscount.com,api,14,"grande plateforme : lecture directe bloquée, recherche via API"
 Leroy Merlin,leroymerlin.fr,api,12,"grande plateforme : lecture directe bloquée, recherche via API"
-Gamm vert,gammvert.fr,direct,10,
+Gamm vert,gammvert.fr,api,10,plan du site protégé par Cloudflare (403) : recherche via API
 ManoMano,manomano.fr,api,9,"grande plateforme : lecture directe bloquée, recherche via API"
 Bricomarché,bricomarche.com,direct,8,
 Embouteille,,direct,8,domaine à confirmer

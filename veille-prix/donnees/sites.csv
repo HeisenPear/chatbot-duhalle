@@ -1,41 +1,41 @@
 enseigne,domaine,mode,nb_offres_0312,note
 Amazon.fr,amazon.fr,api,28,"grande plateforme : lecture directe bloquée, recherche via API"
 La Jocondienne,lajocondienne.com,direct,20,société sœur (groupe Bouchonnerie Jocondienne)
-Polsinelli Enologia,,direct,14,domaine à confirmer
+Polsinelli Enologia,polsinelli.it,direct,14,"site italien, pages FR sous /fr/ si disponibles"
 Cdiscount,cdiscount.com,api,14,"grande plateforme : lecture directe bloquée, recherche via API"
 Leroy Merlin,leroymerlin.fr,api,12,"grande plateforme : lecture directe bloquée, recherche via API"
 Gamm vert,gammvert.fr,api,10,plan du site protégé par Cloudflare (403) : recherche via API
 ManoMano,manomano.fr,api,9,"grande plateforme : lecture directe bloquée, recherche via API"
 Bricomarché,bricomarche.com,direct,8,
 Embouteille,embouteille.com,direct,8,
-Point Vert Est,,direct,7,domaine à confirmer
-E-VITI,,direct,7,domaine à confirmer
-Mon droguiste,,direct,7,domaine à confirmer
+Point Vert Est,,direct,7,introuvable (08/12) : à couvrir par la recherche Google Shopping
+E-VITI,e-viti.com,direct,7,pages FR sous /comfr/
+Mon droguiste,,direct,7,introuvable (08/12) : à couvrir par la recherche Google Shopping
 leparfait.com,leparfait.com,direct,6,
 Tom Press,tompress.com,direct,6,
-Cire Lafitte,,direct,6,domaine à confirmer
-Cachet de cire,,direct,6,domaine à confirmer
+Cire Lafitte,cirelafitte.fr,direct,6,"fournisseur des cires Duhallé, boutique Shopify"
+Cachet de cire,,direct,6,introuvable (08/12) : à couvrir par la recherche Google Shopping
 browin.fr,browin.fr,direct,5,
 abcommerces.com,abcommerces.com,direct,5,
 bouteilles-et-bocaux.com,bouteilles-et-bocaux.com,direct,4,
-Centro Agricolo,,direct,4,domaine à confirmer
-alcofermbrew,,direct,4,domaine à confirmer
-Rolling Beers,,direct,4,domaine à confirmer
+Centro Agricolo,,direct,4,introuvable (08/12) : à couvrir par la recherche Google Shopping
+alcofermbrew,,direct,4,introuvable (08/12) : à couvrir par la recherche Google Shopping
+Rolling Beers,rolling-beers.fr,direct,4,
 Brouwland,brouwland.com,direct,4,
 Agrifournitures.fr,agrifournitures.fr,direct,4,
-Agrialpro,,direct,4,domaine à confirmer
+Agrialpro,,direct,4,introuvable (08/12) : à couvrir par la recherche Google Shopping
 DH Material Médico,,direct,4,domaine à confirmer
-Maritastills,,direct,4,domaine à confirmer
-Carrefour,,direct,3,domaine à confirmer
+Maritastills,,direct,4,introuvable (08/12) : à couvrir par la recherche Google Shopping
+Carrefour,carrefour.fr,api,3,grande plateforme
 Bruneau.fr,bruneau.fr,direct,3,
-La Toque d'Or,,direct,3,domaine à confirmer
-Jardiland,,direct,3,domaine à confirmer
+La Toque d'Or,,direct,3,introuvable (08/12) : à couvrir par la recherche Google Shopping
+Jardiland,jardiland.com,direct,3,grande enseigne : vérifier si le plan du site est bloqué
 Commercial OPS,,direct,3,domaine à confirmer
-Eglinsdoerfer Pfohl,,direct,2,domaine à confirmer
+Eglinsdoerfer Pfohl,,direct,2,introuvable (08/12) : à couvrir par la recherche Google Shopping
 Florol,,direct,2,domaine à confirmer
 Tireuses a biere,,direct,2,domaine à confirmer
 Jeulin,,direct,2,domaine à confirmer
-Vinolem,,direct,2,domaine à confirmer
+Vinolem,,direct,2,introuvable (08/12) : à couvrir par la recherche Google Shopping
 Vaza,,direct,2,domaine à confirmer
 Letslab.fr,letslab.fr,direct,2,
 MeilleurduChef.com,meilleurduchef.com,direct,2,
@@ -47,7 +47,7 @@ Dominique Dutscher,,direct,2,domaine à confirmer
 Flacons.fr,flacons.fr,direct,2,
 SD Pack,,direct,2,domaine à confirmer
 Aude Plastique,,direct,2,domaine à confirmer
-Truffaut,,direct,2,domaine à confirmer
+Truffaut,truffaut.com,direct,2,grande enseigne : vérifier si le plan du site est bloqué
 Jordan & Jordan,,direct,2,domaine à confirmer
 DAJAR.fr,dajar.fr,direct,2,
 Kaufland.fr,kaufland.fr,api,1,"grande plateforme : lecture directe bloquée, recherche via API"

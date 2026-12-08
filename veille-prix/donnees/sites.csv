@@ -1,13 +1,13 @@
 enseigne,domaine,mode,nb_offres_0312,note
 Amazon.fr,amazon.fr,api,28,"grande plateforme : lecture directe bloquée, recherche via API"
-La Jocondienne,,direct,20,domaine à confirmer
+La Jocondienne,lajocondienne.com,direct,20,société sœur (groupe Bouchonnerie Jocondienne)
 Polsinelli Enologia,,direct,14,domaine à confirmer
 Cdiscount,cdiscount.com,api,14,"grande plateforme : lecture directe bloquée, recherche via API"
 Leroy Merlin,leroymerlin.fr,api,12,"grande plateforme : lecture directe bloquée, recherche via API"
 Gamm vert,gammvert.fr,api,10,plan du site protégé par Cloudflare (403) : recherche via API
 ManoMano,manomano.fr,api,9,"grande plateforme : lecture directe bloquée, recherche via API"
 Bricomarché,bricomarche.com,direct,8,
-Embouteille,,direct,8,domaine à confirmer
+Embouteille,embouteille.com,direct,8,
 Point Vert Est,,direct,7,domaine à confirmer
 E-VITI,,direct,7,domaine à confirmer
 Mon droguiste,,direct,7,domaine à confirmer
@@ -21,7 +21,7 @@ bouteilles-et-bocaux.com,bouteilles-et-bocaux.com,direct,4,
 Centro Agricolo,,direct,4,domaine à confirmer
 alcofermbrew,,direct,4,domaine à confirmer
 Rolling Beers,,direct,4,domaine à confirmer
-Brouwland,,direct,4,domaine à confirmer
+Brouwland,brouwland.com,direct,4,
 Agrifournitures.fr,agrifournitures.fr,direct,4,
 Agrialpro,,direct,4,domaine à confirmer
 DH Material Médico,,direct,4,domaine à confirmer
@@ -114,3 +114,4 @@ Sediarreda.com,sediarreda.com,direct,1,
 Amazon.fr (GiDeli),,direct,1,domaine à confirmer
 Amazon.fr (TXXATX),,direct,1,domaine à confirmer
 Mr Bricolage,mr-bricolage.fr,direct,0,"revend des produits Duhallé (boucheuse, pèse-cidre)"
+Autobrasseur,autobrasseur.fr,direct,0,vend des bouchons pour dames-jeannes

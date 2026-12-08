@@ -1,117 +1,117 @@
 enseigne,domaine,mode,nb_offres_0312,note
 Amazon.fr,amazon.fr,api,28,"grande plateforme : lecture directe bloquée, recherche via API"
 La Jocondienne,lajocondienne.com,direct,20,société sœur (groupe Bouchonnerie Jocondienne)
-Polsinelli Enologia,polsinelli.it,direct,14,"site italien, pages FR sous /fr/ si disponibles"
+Polsinelli Enologia,www.polsinelli.it,direct,14,site italien ; www. obligatoire (le domaine nu échoue en SSL)
 Cdiscount,cdiscount.com,api,14,"grande plateforme : lecture directe bloquée, recherche via API"
 Leroy Merlin,leroymerlin.fr,api,12,"grande plateforme : lecture directe bloquée, recherche via API"
 Gamm vert,gammvert.fr,api,10,plan du site protégé par Cloudflare (403) : recherche via API
 ManoMano,manomano.fr,api,9,"grande plateforme : lecture directe bloquée, recherche via API"
 Bricomarché,bricomarche.com,direct,8,
 Embouteille,embouteille.com,direct,8,
-Point Vert Est,,direct,7,introuvable (08/12) : à couvrir par la recherche Google Shopping
-E-VITI,e-viti.com,direct,7,pages FR sous /comfr/
-Mon droguiste,,direct,7,introuvable (08/12) : à couvrir par la recherche Google Shopping
+Point Vert Est,pointvert-est.fr,direct,7,pas de plan du site (sitemap 404) : découverte automatique impossible
+E-VITI,e-viti.com,direct,7,
+Mon droguiste,www.mon-droguiste.com,direct,7,www. obligatoire (le domaine nu échoue en SSL)
 leparfait.com,leparfait.com,direct,6,
 Tom Press,tompress.com,direct,6,
-Cire Lafitte,cirelafitte.fr,direct,6,"fournisseur des cires Duhallé, boutique Shopify"
-Cachet de cire,,direct,6,introuvable (08/12) : à couvrir par la recherche Google Shopping
+Cire Lafitte,cirelafitte.fr,direct,6,
+Cachet de cire,cachetdecire.com,direct,6,
 browin.fr,browin.fr,direct,5,
 abcommerces.com,abcommerces.com,direct,5,
 bouteilles-et-bocaux.com,bouteilles-et-bocaux.com,direct,4,
-Centro Agricolo,,direct,4,introuvable (08/12) : à couvrir par la recherche Google Shopping
-alcofermbrew,,direct,4,introuvable (08/12) : à couvrir par la recherche Google Shopping
+Centro Agricolo,centroagricolo.com,direct,4,"site italien ; plusieurs « Centro Agricolo » existent, à confirmer"
+alcofermbrew,alcofermbrew.com,api,4,sitemap derrière une page de vérification anti-robots : recherche via API
 Rolling Beers,rolling-beers.fr,direct,4,
-Brouwland,brouwland.com,direct,4,
+Brouwland,brouwland.com,direct,4,"page d'accueil sous Cloudflare pour les navigateurs, mais le sitemap répond au robot de veille"
 Agrifournitures.fr,agrifournitures.fr,direct,4,
-Agrialpro,,direct,4,introuvable (08/12) : à couvrir par la recherche Google Shopping
-DH Material Médico,,direct,4,domaine à confirmer
-Maritastills,,direct,4,introuvable (08/12) : à couvrir par la recherche Google Shopping
-Carrefour,carrefour.fr,api,3,grande plateforme
+Agrialpro,agrialpro.fr,direct,4,
+DH Material Médico,dhmaterialmedico.com,direct,4,site espagnol (version /fr/)
+Maritastills,maritastills.es,direct,4,site espagnol ; pas de plan du site (sitemap 404) : découverte automatique impossible
+Carrefour,carrefour.fr,api,3,"grande plateforme, page d'accueil protégée (Cloudflare / vérification humaine) : recherche via API"
 Bruneau.fr,bruneau.fr,direct,3,
-La Toque d'Or,,direct,3,introuvable (08/12) : à couvrir par la recherche Google Shopping
-Jardiland,jardiland.com,direct,3,grande enseigne : vérifier si le plan du site est bloqué
-Commercial OPS,,direct,3,domaine à confirmer
-Eglinsdoerfer Pfohl,,direct,2,introuvable (08/12) : à couvrir par la recherche Google Shopping
-Florol,,direct,2,domaine à confirmer
-Tireuses a biere,,direct,2,domaine à confirmer
-Jeulin,,direct,2,domaine à confirmer
-Vinolem,,direct,2,introuvable (08/12) : à couvrir par la recherche Google Shopping
-Vaza,,direct,2,domaine à confirmer
+La Toque d'Or,www.latoquedor.com,direct,3,www. obligatoire pour le sitemap
+Jardiland,jardiland.com,api,3,page d'accueil protégée (Cloudflare / vérification humaine) : recherche via API
+Commercial OPS,,direct,3,introuvable
+Eglinsdoerfer Pfohl,eglinsdoerfer.fr,direct,2,
+Florol,florol.fr,direct,2,
+Tireuses a biere,tireusesabiere.fr,direct,2,
+Jeulin,jeulin.com,direct,2,
+Vinolem,vinolem.com,direct,2,pas de plan du site (sitemap 404) : découverte automatique impossible
+Vaza,,direct,2,"introuvable (piste : vaza.gr, boutique grecque de bocaux, non confirmée)"
 Letslab.fr,letslab.fr,direct,2,
 MeilleurduChef.com,meilleurduchef.com,direct,2,
 mathon.fr,mathon.fr,direct,2,
 Darty,darty.com,api,2,"grande plateforme : lecture directe bloquée, recherche via API"
 Brico-travo.com,brico-travo.com,direct,2,
-Sodipro,,direct,2,domaine à confirmer
-Dominique Dutscher,,direct,2,domaine à confirmer
+Sodipro,sodipro.fr,direct,2,pas de plan du site (sitemap 404) : découverte automatique impossible
+Dominique Dutscher,dutscher.com,direct,2,sitemap inaccessible (erreur de connexion) : découverte automatique impossible
 Flacons.fr,flacons.fr,direct,2,
-SD Pack,,direct,2,domaine à confirmer
-Aude Plastique,,direct,2,domaine à confirmer
-Truffaut,truffaut.com,direct,2,grande enseigne : vérifier si le plan du site est bloqué
-Jordan & Jordan,,direct,2,domaine à confirmer
+SD Pack,,direct,2,introuvable
+Aude Plastique,aude-plastique.fr,direct,2,pas de plan du site (sitemap 404) : découverte automatique impossible
+Truffaut,truffaut.com,api,2,page d'accueil derrière une vérification humaine : recherche via API
+Jordan & Jordan,jordan-jordan.fr,direct,2,
 DAJAR.fr,dajar.fr,direct,2,
 Kaufland.fr,kaufland.fr,api,1,"grande plateforme : lecture directe bloquée, recherche via API"
 Monkitabiere.fr,monkitabiere.fr,direct,1,
 Temu,temu.com,api,1,"grande plateforme : lecture directe bloquée, recherche via API"
-Ideoon Europe,,direct,1,domaine à confirmer
-achatmoinscher,,direct,1,domaine à confirmer
-Wesco,,direct,1,domaine à confirmer
-Etiktech,,direct,1,domaine à confirmer
-The Hop Shop,,direct,1,domaine à confirmer
+Ideoon Europe,ideoon.fr,direct,1,
+achatmoinscher,achatmoinscher.com,api,1,comparateur de prix / place de marché
+Wesco,wesco.fr,direct,1,
+Etiktech,etiktech.fr,direct,1,
+The Hop Shop,,direct,1,introuvable
 TOQUEdeCHEF.com,toquedechef.com,direct,1,
-Letzshop,,direct,1,domaine à confirmer
+Letzshop,letzshop.lu,api,1,place de marché luxembourgeoise
 MaSpatule.com,maspatule.com,direct,1,
-Pour Les Gourmets,,direct,1,domaine à confirmer
+Pour Les Gourmets,pourlesgourmets.fr,direct,1,
 adhauc.com,adhauc.com,direct,1,
-De Buyer,,direct,1,domaine à confirmer
+De Buyer,debuyer.com,api,1,page d'accueil protégée (Cloudflare / vérification humaine) : recherche via API
 BusiBoutique.com,busiboutique.com,direct,1,
 eurolam-thiers.com,eurolam-thiers.com,direct,1,
-Retif,,direct,1,domaine à confirmer
-Chomette,,direct,1,domaine à confirmer
-Bazar Avenue,,direct,1,domaine à confirmer
-Grosseron,,direct,1,domaine à confirmer
-Galaxus,,direct,1,domaine à confirmer
-Cuisin'Store,,direct,1,domaine à confirmer
-Botanic,,direct,1,domaine à confirmer
+Retif,retif.eu,direct,1,
+Chomette,chomette.com,direct,1,pas de plan du site (sitemap 404) : découverte automatique impossible
+Bazar Avenue,bazaravenue.com,direct,1,
+Grosseron,www.grosseron.com,direct,1,www. obligatoire (le domaine nu échoue en SSL)
+Galaxus,galaxus.fr,api,1,place de marché ; page d'accueil refusée (403)
+Cuisin'Store,cuisinstore.com,direct,1,
+Botanic,botanic.com,direct,1,
 intornoalvino.com,intornoalvino.com,direct,1,
-3AS racing,,direct,1,domaine à confirmer
-ServoVendi,,direct,1,domaine à confirmer
-Bixoto,,direct,1,domaine à confirmer
+3AS racing,3as-racing.com,direct,1,
+ServoVendi,servovendi.com,direct,1,site espagnol (version /fr/) ; pas de plan du site (sitemap 404) : découverte automatique impossible
+Bixoto,bixoto.com,direct,1,place de marché européenne
 DocCheckShop.fr,doccheckshop.fr,direct,1,
-Microbrasseur,,direct,1,domaine à confirmer
-Abadia Rural,,direct,1,domaine à confirmer
-H2R équipements,,direct,1,domaine à confirmer
-Au Vieux Campeur,,direct,1,domaine à confirmer
-Agram,,direct,1,domaine à confirmer
-Techni-Contact,,direct,1,domaine à confirmer
-Innercom,,direct,1,domaine à confirmer
-Multitanks International,,direct,1,domaine à confirmer
+Microbrasseur,microbrasseur.com,direct,1,sitemap non standard (HTTP 300) : découverte automatique impossible
+Abadia Rural,,direct,1,introuvable
+H2R équipements,h2r-equipements.com,direct,1,
+Au Vieux Campeur,www.auvieuxcampeur.fr,direct,1,www. obligatoire pour le sitemap
+Agram,agram.fr,direct,1,
+Techni-Contact,techni-contact.com,direct,1,place de marché B2B ; sitemap compressé (.gz)
+Innercom,,direct,1,introuvable
+Multitanks International,multitanks.com,direct,1,
 Manutan.fr,manutan.fr,direct,1,
-La boutique de l'environnement,,direct,1,domaine à confirmer
-DENIOS,,direct,1,domaine à confirmer
+La boutique de l'environnement,laboutiquedelenvironnement.com,direct,1,
+DENIOS,denios.fr,direct,1,
 kedypack.com,kedypack.com,direct,1,
-Brigade Hocaré,,direct,1,domaine à confirmer
-Au Comptoir des Flacons,,direct,1,domaine à confirmer
-Boutique des Chefs,,direct,1,domaine à confirmer
-Herbo-pharma,,direct,1,domaine à confirmer
-Aroma-Zone,,direct,1,domaine à confirmer
-Adam Dépannage,,direct,1,domaine à confirmer
-La Casserolerie,,direct,1,domaine à confirmer
-Culinarion,,direct,1,domaine à confirmer
-Greenweez,,direct,1,domaine à confirmer
-Destockage Habitat,,direct,1,domaine à confirmer
-Edilbitumi Campana,,direct,1,domaine à confirmer
-Iperbriko,,direct,1,domaine à confirmer
-Bretagne Brewshop,,direct,1,domaine à confirmer
-Carré Lutz,,direct,1,domaine à confirmer
-Brico Dépôt,,direct,1,domaine à confirmer
-On Range Tout,,direct,1,domaine à confirmer
+Brigade Hocaré,brigade-hocare.com,direct,1,
+Au Comptoir des Flacons,aucomptoirdesflacons.com,direct,1,
+Boutique des Chefs,laboutiquedeschefs.com,direct,1,
+Herbo-pharma,herbo-pharma.fr,direct,1,
+Aroma-Zone,aroma-zone.com,api,1,page d'accueil protégée (Cloudflare / vérification humaine) : recherche via API
+Adam Dépannage,adamdepannage.fr,direct,1,revend des produits Duhallé
+La Casserolerie,lacasserolerie.com,direct,1,
+Culinarion,culinarion.com,direct,1,
+Greenweez,greenweez.com,api,1,page d'accueil protégée (Cloudflare / vérification humaine) : recherche via API
+Destockage Habitat,destockage-habitat.com,direct,1,
+Edilbitumi Campana,,direct,1,introuvable
+Iperbriko,iperbriko.it,direct,1,site italien
+Bretagne Brewshop,bretagne-brewshop.com,direct,1,pas de plan du site (sitemap 404) : découverte automatique impossible
+Carré Lutz,carre-lutz.com,direct,1,
+Brico Dépôt,bricodepot.fr,direct,1,
+On Range Tout,onrangetout.com,direct,1,
 Castorama,castorama.fr,api,1,"grande plateforme : lecture directe bloquée, recherche via API"
 Transoplastshop.fr,transoplastshop.fr,direct,1,
-Fackelmann France,,direct,1,domaine à confirmer
-Vos Couteaux,,direct,1,domaine à confirmer
+Fackelmann France,fackelmann.fr,direct,1,
+Vos Couteaux,vos-couteaux.com,api,1,page d'accueil protégée (Cloudflare / vérification humaine) : recherche via API
 Sediarreda.com,sediarreda.com,direct,1,
-Amazon.fr (GiDeli),,direct,1,domaine à confirmer
-Amazon.fr (TXXATX),,direct,1,domaine à confirmer
+Amazon.fr (GiDeli),,api,1,vendeur tiers Amazon : couvert par la ligne Amazon.fr
+Amazon.fr (TXXATX),,api,1,vendeur tiers Amazon : couvert par la ligne Amazon.fr
 Mr Bricolage,mr-bricolage.fr,direct,0,"revend des produits Duhallé (boucheuse, pèse-cidre)"
 Autobrasseur,autobrasseur.fr,direct,0,vend des bouchons pour dames-jeannes

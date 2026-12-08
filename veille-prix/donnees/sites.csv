@@ -29,7 +29,7 @@ Maritastills,maritastills.es,direct,4,site espagnol ; pas de plan du site (sitem
 Carrefour,carrefour.fr,api,3,"grande plateforme, page d'accueil protégée (Cloudflare / vérification humaine) : recherche via API"
 Bruneau.fr,bruneau.fr,direct,3,
 La Toque d'Or,www.latoquedor.com,direct,3,www. obligatoire pour le sitemap
-Jardiland,jardiland.com,api,3,page d'accueil protégée (Cloudflare / vérification humaine) : recherche via API
+Jardiland,jardiland.com,api,3,sitemap protégé par Cloudflare (403) : recherche via API
 Commercial OPS,,direct,3,introuvable
 Eglinsdoerfer Pfohl,eglinsdoerfer.fr,direct,2,
 Florol,florol.fr,direct,2,
@@ -47,7 +47,7 @@ Dominique Dutscher,dutscher.com,direct,2,sitemap inaccessible (erreur de connexi
 Flacons.fr,flacons.fr,direct,2,
 SD Pack,,direct,2,introuvable
 Aude Plastique,aude-plastique.fr,direct,2,pas de plan du site (sitemap 404) : découverte automatique impossible
-Truffaut,truffaut.com,api,2,page d'accueil derrière une vérification humaine : recherche via API
+Truffaut,truffaut.com,api,2,sitemap derrière une vérification anti-robots (HTTP 405) : recherche via API
 Jordan & Jordan,jordan-jordan.fr,direct,2,
 DAJAR.fr,dajar.fr,direct,2,
 Kaufland.fr,kaufland.fr,api,1,"grande plateforme : lecture directe bloquée, recherche via API"

@@ -4,3 +4,9 @@ node_modules/
 .env
 .DS_Store
 scratch-knowledge.md
+veille-prix/.venv/
+veille-prix/rapports/
+veille-prix/donnees/historique.csv
+veille-prix/donnees/candidats_a_valider.xlsx
+__pycache__/
+.pytest_cache/
